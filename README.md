@@ -10,3 +10,8 @@ Analysed food delivery orders to identify key drivers of cancellations using EDA
 - [Business Impact](#business-impact)
 - [Tech Stack](#tech-stack)
 - [Dashboard Snapshots](#dashboard-snapshots)
+
+## The Business Problem
+- High order cancellations impacting revenue and customer experience
+- No visibility into when and why cancellations spike
+- Need to identify operational drivers and failure points
