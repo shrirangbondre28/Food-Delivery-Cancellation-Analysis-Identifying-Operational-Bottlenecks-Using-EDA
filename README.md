@@ -12,6 +12,5 @@ Analysed food delivery orders to identify key drivers of cancellations using EDA
 - [Dashboard Snapshots](#dashboard-snapshots)
 
 ## The Business Problem
-- High order cancellations impacting revenue and customer experience
-- No visibility into when and why cancellations spike
-- Need to identify operational drivers and failure points
+- Order cancellations erode GMV, damage partner trust, and degrade customer retention — yet most ops   teams react to them without knowing why they happen.
+- This project identifies the operational, temporal, and partner-level drivers of cancellations in a food delivery platform, quantifies their business impact, and surfaces prioritised actions for product and ops teams.
