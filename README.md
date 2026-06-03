@@ -16,7 +16,7 @@ Analysed food delivery orders to identify key drivers of cancellations using EDA
 - This project identifies the operational, temporal, and partner-level drivers of cancellations in a food delivery platform, quantifies their business impact, and surfaces prioritised actions for product and ops teams.
 
 ## Dataset Description
-## Synthetic Dataset Overview
+### Synthetic Dataset Overview
 
 Synthetic dataset : 3 relational tables designed to mirror real platform architecture.
 
@@ -28,3 +28,26 @@ Synthetic dataset : 3 relational tables designed to mirror real platform archite
 
 **Target Variable:**  
 `order_status` → Binary classification: `cancelled` vs `delivered`
+
+
+## Approach
+#### 1. Data Quality
+
+- Null audit across all 3 tables; imputed or flagged missing partner assignments
+- Detected and removed timestamp anomalies (`delivery_time` < `order_time`)
+- Validated referential integrity across foreign keys
+
+#### 2. Feature Engineering
+
+- Extracted `order_hour`, `order_day`, `is_weekend` from `order_time`
+- Created `distance_bucket` **(0–3 km, 3–6 km, 6–10 km, 10+ km)**
+- Computed `prep_time_bucket` at 10-minute intervals
+- Derived `partner_experience_tier` **(New <1yr, Mid 1–3yr, Senior 3+yr)**
+- Calculated `estimated_delivery_window` = `distance_km / avg_speed_kmph`
+
+#### 3. Analysis
+
+- **Univariate**: cancellation rate distribution, order value spread, hourly frequency
+- **Bivariate**: cancellation rate vs prep time, distance, rating, partner experience
+- **Multivariate**: city × cuisine × hour interaction heatmaps, correlation matrix
+- **Time-series**: rolling 7-day cancellation rate trend
